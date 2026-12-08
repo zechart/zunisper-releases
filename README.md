@@ -2,33 +2,121 @@
 
 <h1 align="center">Zunisper</h1>
 
-<p align="center">Your secrets in one encrypted drive that appears only while you unlock it.<br>
-Free for everyone.</p>
+<p align="center">A free, post-quantum encrypted vault for your API keys, tokens and secrets,<br>
+that your AI agents can use without ever seeing the values.</p>
 
-## Download
+<p align="center"><b><a href="https://github.com/zechart/zunisper-releases/releases/latest/download/Zunisper.dmg">Download for Mac</a></b> · macOS 14 or later · Apple silicon and Intel · Free</p>
 
-**[Download Zunisper for Mac](https://github.com/zechart/zunisper-releases/releases/latest/download/Zunisper.dmg)**
+---
 
-- macOS 14 Sonoma or later, Apple silicon and Intel.
-- Signed with Developer ID and notarized by Apple.
-- Updates itself: Zunisper → Settings → General → Check for Updates.
+## What it is
+
+- **A drive named Zunisper** that appears in Finder only while you unlock it
+  with Touch ID, and disappears when you lock the screen, close the lid or quit.
+- **Plain files inside**: notes in Markdown, `.env` files, anything. Organize
+  them as you like.
+- **Encrypted on disk, file by file**, with standard, well-reviewed algorithms.
+- **Post-quantum by default**: the keys that protect your vault use ML-KEM-768
+  + X25519 (X-Wing), so recordings of your encrypted data stay safe even
+  against future quantum computers.
+- **Built for AI agents**: Claude Code and Codex find what they need through
+  Zunisper's MCP server, in *Protected mode*: they get a masked reference,
+  never the secret itself.
 
 ## Install
 
-1. Open `Zunisper.dmg` and drag **Zunisper** to **Applications**.
+1. Download [`Zunisper.dmg`](https://github.com/zechart/zunisper-releases/releases/latest/download/Zunisper.dmg),
+   open it and drag **Zunisper** to **Applications**.
 2. Open Zunisper. A padlock appears in the menu bar.
-3. Click it, create your vault and write down the 24 recovery words.
+3. Click it and create your vault. **Write down the 24 recovery words** and
+   keep them offline: they are the only way back in if you lose this Mac.
+4. Turn on Touch ID when asked.
+
+## Store your secrets
+
+Unlock Zunisper and open the **Zunisper** drive in Finder. A `README.md` at the
+root suggests a layout:
+
+```
+projects/<name>/README.md   one folder per project, with its keys and notes
+companies/                  company IDs, tax numbers, bank details
+cards/                      payment cards
+personal/                   your own documents
+notes/  logs/  trash/
+```
+
+Write secrets the way you already do, for example in `projects/acme/README.md`:
+
+```md
+# Acme
+Stripe secret key: sk_live_...
+Cloudflare API token: ...
+Database URL: postgres://user:password@host/db
+```
+
+Zunisper detects sensitive values by itself: API keys and tokens, private
+keys, passwords, card numbers, SSN and EIN, bank accounts, credentials in URLs
+and long random strings. To force any value to be treated as secret, wrap it in
+`‖…‖`.
+
+## Use it with AI agents
+
+On first launch Zunisper registers its MCP server with **Claude Code** and
+**Codex** if they are installed. Manage it in Zunisper → **Settings → Agents**.
+
+Then just ask, in your own words:
+
+> *"Find the Stripe key for Acme and create a test product with it."*
+> *"Write the `.env` for the Acme project from my vault."*
+> *"Make a folder for the new project and keep its keys there."*
+
+What the agent sees is the normal text plus a masked reference such as
+`‹api key sk_l••••4f2a #ref:ab12cd34›`. It can use the value without seeing it:
+
+| Tool | What happens |
+|---|---|
+| `copy_to_clipboard` | Copies the value to your clipboard for 30 s; you paste it. |
+| `run_with_env` | Runs a command (curl, stripe, wrangler…) with the value as an environment variable; the output is scrubbed. Shells and interpreters are refused. |
+| `fill_template` | Writes a file on your disk (for example a `.env`) with `{{ref:ID}}` replaced. |
+| `search`, `read_document`, `list_entries` | Find things; values stay masked. |
+| `write_entry`, `create_folder`, `move_entry`, `delete_entry` | Keep the vault organized (deletions go to `trash/`). |
+
+Every access is written to an audit log. While the vault is locked, agents get
+only `vault_locked` and are asked to tell you to unlock it.
+
+**Good to know:** the ordinary text of your notes does reach the AI provider
+when an agent reads it; the detected secret values do not. If you ask an agent
+to type a secret into a website through its browser, the value passes through
+the model, so prefer the clipboard and paste it yourself.
+
+## Backups
+
+Zunisper → **Settings → Backup** turns on encrypted backups to iCloud Drive.
+They run only when something changed, at most every 6 hours, and keep the last
+10. A backup is as encrypted as the vault: without your recovery words it is
+unreadable, also for Apple. To restore on a new Mac, choose **Restore from a
+backup…** in the menu bar before creating a vault and enter your 24 words.
+
+## Security in short
+
+- Contents: XChaCha20-Poly1305. File names: AES-256-SIV. Keys: HKDF-SHA256.
+  Recovery words: Argon2id (256 MiB). Device and recovery keys: age with
+  ML-KEM-768 + X25519.
+- Keys live only in memory while unlocked and are wiped on lock. After a
+  restart, everything is locked.
+- Signed with Developer ID, notarized by Apple, and updated through
+  EdDSA-signed updates (Settings → General → Check for Updates).
 
 ## Verify a download
 
-Each release lists `SHA256SUMS.txt`:
+Each release includes `SHA256SUMS.txt`:
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-## About this repository
+## Free
 
-This repository holds only the published builds and the update feed.
-Questions and contact: [zechart.com](https://zechart.com).
-If Zunisper helps you, you can [buy me a coffee](https://buymeacoffee.com/dplopez).
+Zunisper is free for everyone. This repository holds only the published builds
+and the update feed. Contact: [zechart.com](https://zechart.com). If Zunisper
+helps you, you can [buy me a coffee](https://buymeacoffee.com/dplopez).
