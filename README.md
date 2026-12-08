@@ -156,6 +156,30 @@ backup…** in the menu bar before creating a vault and enter your 24 words.
 - Signed with Developer ID, notarized by Apple, and updated through
   EdDSA-signed updates (Settings → General → Check for Updates).
 
+## Project status
+
+Zunisper is at **version 0.1**, the first public build. What is solid today
+and what is still on the way:
+
+**Solid now**
+- Encryption with standard, well-reviewed algorithms, and post-quantum key
+  protection by default.
+- A locked vault, a stolen Mac or a leaked backup reveals nothing.
+- Agents working through the MCP server get masked values; shells and
+  interpreters are refused; every access is logged.
+- Signed and notarized builds, and signed updates.
+
+**On the way**
+- **Agent guard.** Today, while the vault is unlocked, an agent that runs
+  terminal commands on its own (outside Zunisper's MCP tools) can read the
+  drive directly, like any program running as you. The Agent guard will block
+  that, so every agent access goes through Zunisper and its audit log.
+- **Independent security review** of the format and the code. Until then, the
+  design has been reviewed only by its author.
+- **Detection is pattern-based.** A secret in an unusual format may not be
+  recognized; wrap it in `‖…‖` to force it.
+- Sync between your own devices (Mac and Windows) over the local network.
+
 ## Verify a download
 
 Each release includes `SHA256SUMS.txt`:
