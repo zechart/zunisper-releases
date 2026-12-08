@@ -1,13 +1,62 @@
-<p align="center"><img src="assets/icon.png" width="128" alt="Zunisper"></p>
+<p align="center"><img src="assets/icon.png" width="140" alt="Zunisper"></p>
 
 <h1 align="center">Zunisper</h1>
 
-<p align="center">A free, post-quantum encrypted vault for your API keys, tokens and secrets,<br>
-that your AI agents can use without ever seeing the values.</p>
+<p align="center"><b>Your personal vault for API keys, passwords and private data.<br>
+Your AI agents can use your secrets. They never see them.</b></p>
 
-<p align="center"><b><a href="https://github.com/zechart/zunisper-releases/releases/latest/download/Zunisper.dmg">Download for Mac</a></b> · macOS 14 or later · Apple silicon and Intel · Free</p>
+<p align="center">
+  <a href="https://github.com/zechart/zunisper-releases/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/zechart/zunisper-releases?label=release&color=1E3A3F"></a>
+  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-8A9499">
+  <img alt="Post-quantum" src="https://img.shields.io/badge/encryption-post--quantum-B08D57">
+  <img alt="Free" src="https://img.shields.io/badge/price-free-1E3A3F">
+</p>
+
+<p align="center">
+  <a href="https://github.com/zechart/zunisper-releases/releases/latest/download/Zunisper.dmg"><b>⬇ Download for Mac</b></a><br>
+  <sub>Apple silicon and Intel · Signed and notarized by Apple</sub>
+</p>
 
 ---
+
+## Why Zunisper
+
+Your keys, card numbers and company IDs are scattered across notes, `.env`
+files and chats, and every time an AI agent needs one you paste it in, where
+it lands in a provider's logs.
+
+Zunisper keeps them in **one encrypted place on your Mac** and lets agents
+**use** them (in a command, a config file, your clipboard) while the model only
+ever receives a masked reference like `‹card ••••4242›`.
+
+It is made for **personal security**: developers, freelancers and small
+business owners who work with AI every day and do not want their private data
+to travel with every prompt.
+
+| | Without Zunisper | With Zunisper |
+|---|---|---|
+| Where secrets live | Notes, `.env` files, chats, screenshots | One encrypted vault |
+| On disk | Often plain text | Encrypted, names included |
+| When an agent needs a key | You paste it; it goes to the AI provider | The agent uses it; the provider sees `••••` |
+| Lost or stolen Mac | Whatever is on it | Locked vault: unreadable |
+| Future quantum computers | — | Post-quantum key protection |
+
+## Who can read your secrets
+
+Honest answers, because a security tool should say where it stops.
+
+| Situation | Can your secrets be read? |
+|---|---|
+| Your Mac is **lost or stolen**, locked or off | **No.** The vault is locked; on disk there is only ciphertext. After a restart everything is locked. |
+| Someone copies the vault files or a **backup** (iCloud included) | **No.** Without your Touch ID or your 24 recovery words it is unreadable, also for Apple. |
+| An encrypted copy is stored now and attacked with a **quantum computer** later | **No.** Keys are protected with ML-KEM-768 + X25519. |
+| An **AI agent** works through Zunisper (Claude Code, Codex) | **It uses the values without seeing them.** Searches and documents come back masked, and every access is logged. Shells and interpreters are refused. |
+| The vault is **locked** and an agent asks | **No.** It only gets `vault_locked`. |
+| **Malware** already runs on your Mac **while the vault is unlocked** | **It could.** An open drive is readable by programs running as you, like any open file. Lock Zunisper when you step away; it locks itself with the screen, the lid and sleep. |
+| You ask an agent to **type a secret into a website** | The value passes through the model. Use the clipboard and paste it yourself. |
+
+Plain text in your notes (not the detected secrets) does reach the AI provider
+when an agent reads a document.
 
 ## What it is
 
