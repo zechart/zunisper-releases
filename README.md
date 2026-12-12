@@ -103,6 +103,14 @@ Cloudflare API token: ...
 Database URL: postgres://user:password@host/db
 ```
 
+**Everything documented.** The vault's own `README.md` tells agents that
+nothing enters undocumented: for every key, token, login or file they add they
+must write what it is, what it is for, how to use it, its scope (environment,
+permissions, what it must never be used for) and its dates. Original
+credential files (`.p8`, `.pem`, `.json`, `.env`, SSH keys) go in the
+project's `files/<service>/` folder and are listed in the project's README.
+You can edit that README; your version always wins.
+
 Zunisper detects sensitive values by itself: API keys and tokens, private
 keys, passwords, card numbers, SSN and EIN, bank accounts, credentials in URLs
 and long random strings. To force any value to be treated as secret, wrap it in
