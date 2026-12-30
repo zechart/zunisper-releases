@@ -48,7 +48,7 @@ Honest answers, because a security tool should say where it stops.
 | Situation | Can your secrets be read? |
 |---|---|
 | Your Mac is **lost or stolen**, locked or off | **No.** The vault is locked; on disk there is only ciphertext. After a restart everything is locked. |
-| Someone copies the vault files or a **backup** (iCloud included) | **No.** Without your Touch ID or your 24 recovery words it is unreadable, also for Apple. |
+| Someone copies the vault files or a **backup** (iCloud included) | **No.** Without your Touch ID or your recovery words it is unreadable, also for Apple. |
 | An encrypted copy is stored now and attacked with a **quantum computer** later | **No.** Keys are protected with ML-KEM-768 + X25519. |
 | An **AI agent** works through Zunisper (Claude Code, Codex) | **It uses the values without seeing them.** Searches and documents come back masked, and every access is logged. Shells and interpreters are refused. |
 | The vault is **locked** and an agent asks | **No.** It only gets `vault_locked`. |
@@ -77,7 +77,7 @@ when an agent reads a document.
 1. Download [`Zunisper.dmg`](https://github.com/zechart/zunisper-releases/releases/latest/download/Zunisper.dmg),
    open it and drag **Zunisper** to **Applications**.
 2. Open Zunisper. A padlock appears in the menu bar.
-3. Click it and create your vault. **Write down the 24 recovery words** and
+3. Click it and create your vault. **Write down the 12 recovery words** and
    keep them offline: they are the only way back in if you lose this Mac.
 4. Turn on Touch ID when asked.
 
@@ -152,7 +152,7 @@ Zunisper → **Settings → Backup** turns on encrypted backups to iCloud Drive.
 They run only when something changed, at most every 6 hours, and keep the last
 10. A backup is as encrypted as the vault: without your recovery words it is
 unreadable, also for Apple. To restore on a new Mac, choose **Restore from a
-backup…** in the menu bar before creating a vault and enter your 24 words.
+backup…** in the menu bar before creating a vault and enter your recovery words (12, or 24 in a vault made before 0.1.6).
 
 ## Security in short
 
